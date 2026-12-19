@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-19T06:44:49+00:00",
+  "updated_utc": "2026-12-19T07:08:19+00:00",
   "start": "2010-01-01",
   "yahoo": {
     "SPX": {
@@ -279,6 +279,36 @@
       "status": "ok",
       "rows": 6606,
       "first": "2000-08-30"
+    },
+    "N225": {
+      "ticker": "^N225",
+      "status": "ok",
+      "rows": 15230,
+      "first": "1965-01-05"
+    },
+    "GDAXI": {
+      "ticker": "^GDAXI",
+      "status": "ok",
+      "rows": 9857,
+      "first": "1987-12-30"
+    },
+    "FTSE": {
+      "ticker": "^FTSE",
+      "status": "ok",
+      "rows": 10855,
+      "first": "1984-01-03"
+    },
+    "HSI": {
+      "ticker": "^HSI",
+      "status": "ok",
+      "rows": 9865,
+      "first": "1986-12-31"
+    },
+    "KS11": {
+      "ticker": "^KS11",
+      "status": "ok",
+      "rows": 7390,
+      "first": "1996-12-11"
     },
     "UNRATE": {
       "status": "ok",
