@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-19T02:17:00+00:00",
+  "updated_utc": "2026-12-19T06:44:49+00:00",
   "start": "2010-01-01",
   "yahoo": {
     "SPX": {
@@ -268,6 +268,18 @@
       "rows": 6516,
       "first": "2001-01-23"
     },
+    "GOLD_F": {
+      "ticker": "GC=F",
+      "status": "ok",
+      "rows": 6602,
+      "first": "2000-08-30"
+    },
+    "COPPER_F": {
+      "ticker": "HG=F",
+      "status": "ok",
+      "rows": 6606,
+      "first": "2000-08-30"
+    },
     "UNRATE": {
       "status": "ok",
       "via": "api",
@@ -345,6 +357,36 @@
       "via": "api",
       "rows": 958,
       "first": "1947-01-01"
+    },
+    "DCOILWTICO": {
+      "status": "ok",
+      "via": "api",
+      "rows": 9566,
+      "first": "1986-01-02"
+    },
+    "DCOILBRENTEU": {
+      "status": "ok",
+      "via": "api",
+      "rows": 9152,
+      "first": "1987-05-20"
+    },
+    "DHHNGSP": {
+      "status": "ok",
+      "via": "api",
+      "rows": 5751,
+      "first": "1997-01-07"
+    },
+    "PCOPPUSDM": {
+      "status": "ok",
+      "via": "api",
+      "rows": 419,
+      "first": "1992-01-01"
+    },
+    "DEXKOUS": {
+      "status": "ok",
+      "via": "api",
+      "rows": 11414,
+      "first": "1981-04-13"
     }
   }
 }
