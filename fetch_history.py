@@ -43,9 +43,13 @@ FRED = ["BAMLH0A0HYM2", "BAMLC0A0CM", "BAA10Y", "AAA10Y", "DGS10", "DGS2", "T10Y
 
 # 장기 검증용 (2026-10-28): 큰 하락·큰 상승 대비 연구에 1990년대 이전 위기 포함 필요
 LONG_YAHOO = {"SPX": "^GSPC", "SPXTR": "^SP500TR", "VIX": "^VIX", "DJI": "^DJI",
-              "NDX": "^NDX", "IXIC": "^IXIC", "QQQ": "QQQ", "VXN": "^VXN"}
+              "NDX": "^NDX", "IXIC": "^IXIC", "QQQ": "QQQ", "VXN": "^VXN",
+              # 원자재 선물 연속물 (2026-12-19 추가, 2000~ 전후): 금·구리 (FRED에 일별 금·구리 가격이 없음)
+              "GOLD_F": "GC=F", "COPPER_F": "HG=F"}
 LONG_FRED = ["UNRATE", "ICSA", "BAA10Y", "AAA10Y", "T10Y2Y", "T10Y3M", "DGS3MO", "TB3MS",
-             "NFCI", "INDPRO", "USREC", "PAYEMS", "CPIAUCSL"]
+             "NFCI", "INDPRO", "USREC", "PAYEMS", "CPIAUCSL",
+             # 원자재·환율 (2026-12-19 추가): WTI(1986~)·브렌트(1987~)·천연가스(1997~) 일별, 구리 월별(1990~), 원/달러 일별(1981~)
+             "DCOILWTICO", "DCOILBRENTEU", "DHHNGSP", "PCOPPUSDM", "DEXKOUS"]
 LONG_START = "1927-01-01"
 
 FG_URL = "https://raw.githubusercontent.com/whit3rabbit/fear-greed-data/main/fear-greed.csv"
