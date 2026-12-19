@@ -45,7 +45,9 @@ FRED = ["BAMLH0A0HYM2", "BAMLC0A0CM", "BAA10Y", "AAA10Y", "DGS10", "DGS2", "T10Y
 LONG_YAHOO = {"SPX": "^GSPC", "SPXTR": "^SP500TR", "VIX": "^VIX", "DJI": "^DJI",
               "NDX": "^NDX", "IXIC": "^IXIC", "QQQ": "QQQ", "VXN": "^VXN",
               # 원자재 선물 연속물 (2026-12-19 추가, 2000~ 전후): 금·구리 (FRED에 일별 금·구리 가격이 없음)
-              "GOLD_F": "GC=F", "COPPER_F": "HG=F"}
+              "GOLD_F": "GC=F", "COPPER_F": "HG=F",
+              # 해외 가격지수(교차 검증, 2026-12-19)
+              "N225": "^N225", "GDAXI": "^GDAXI", "FTSE": "^FTSE", "HSI": "^HSI", "KS11": "^KS11"}
 LONG_FRED = ["UNRATE", "ICSA", "BAA10Y", "AAA10Y", "T10Y2Y", "T10Y3M", "DGS3MO", "TB3MS",
              "NFCI", "INDPRO", "USREC", "PAYEMS", "CPIAUCSL",
              # 원자재·환율 (2026-12-19 추가): WTI(1986~)·브렌트(1987~)·천연가스(1997~) 일별, 구리 월별(1990~), 원/달러 일별(1981~)
