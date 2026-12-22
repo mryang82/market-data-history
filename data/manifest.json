@@ -1,313 +1,313 @@
 {
-  "updated_utc": "2026-12-19T07:08:19+00:00",
+  "updated_utc": "2026-12-22T03:57:34+00:00",
   "start": "2010-01-01",
   "yahoo": {
     "SPX": {
       "ticker": "^GSPC",
       "status": "ok",
-      "rows": 4267,
+      "rows": 4268,
       "first": "2010-01-04",
-      "last": "2026-12-18"
+      "last": "2026-12-21"
     },
     "NDX": {
       "ticker": "^NDX",
       "status": "ok",
-      "rows": 4267,
+      "rows": 4268,
       "first": "2010-01-04",
-      "last": "2026-12-18"
+      "last": "2026-12-21"
     },
     "IXIC": {
       "ticker": "^IXIC",
       "status": "ok",
-      "rows": 4267,
+      "rows": 4268,
       "first": "2010-01-04",
-      "last": "2026-12-18"
+      "last": "2026-12-21"
     },
     "RUT": {
       "ticker": "^RUT",
       "status": "ok",
-      "rows": 4267,
+      "rows": 4268,
       "first": "2010-01-04",
-      "last": "2026-12-18"
+      "last": "2026-12-21"
     },
     "VIX": {
       "ticker": "^VIX",
       "status": "ok",
-      "rows": 4270,
+      "rows": 4271,
       "first": "2010-01-04",
-      "last": "2026-12-18"
+      "last": "2026-12-21"
     },
     "VIX3M": {
       "ticker": "^VIX3M",
       "status": "ok",
-      "rows": 4267,
+      "rows": 4268,
       "first": "2010-01-04",
-      "last": "2026-12-18"
+      "last": "2026-12-21"
     },
     "VIX9D": {
       "ticker": "^VIX9D",
       "status": "ok",
-      "rows": 4015,
+      "rows": 4016,
       "first": "2011-01-03",
-      "last": "2026-12-18"
+      "last": "2026-12-21"
     },
     "VVIX": {
       "ticker": "^VVIX",
       "status": "ok",
-      "rows": 4258,
+      "rows": 4259,
       "first": "2010-01-04",
-      "last": "2026-12-18"
+      "last": "2026-12-21"
     },
     "VXN": {
       "ticker": "^VXN",
       "status": "ok",
-      "rows": 4267,
+      "rows": 4268,
       "first": "2010-01-04",
-      "last": "2026-12-18"
+      "last": "2026-12-21"
     },
     "SKEW": {
       "ticker": "^SKEW",
       "status": "ok",
-      "rows": 4205,
+      "rows": 4206,
       "first": "2010-01-04",
-      "last": "2026-12-18"
+      "last": "2026-12-21"
     },
     "QQQ": {
       "ticker": "QQQ",
       "status": "ok",
-      "rows": 4267,
+      "rows": 4268,
       "first": "2010-01-04",
-      "last": "2026-12-18"
+      "last": "2026-12-21"
     },
     "SPY": {
       "ticker": "SPY",
       "status": "ok",
-      "rows": 4267,
+      "rows": 4268,
       "first": "2010-01-04",
-      "last": "2026-12-18"
+      "last": "2026-12-21"
     },
     "SOXX": {
       "ticker": "SOXX",
       "status": "ok",
-      "rows": 4267,
+      "rows": 4268,
       "first": "2010-01-04",
-      "last": "2026-12-18"
+      "last": "2026-12-21"
     },
     "SMH": {
       "ticker": "SMH",
       "status": "ok",
-      "rows": 4267,
+      "rows": 4268,
       "first": "2010-01-04",
-      "last": "2026-12-18"
+      "last": "2026-12-21"
     },
     "HYG": {
       "ticker": "HYG",
       "status": "ok",
-      "rows": 4267,
+      "rows": 4268,
       "first": "2010-01-04",
-      "last": "2026-12-18"
+      "last": "2026-12-21"
     },
     "LQD": {
       "ticker": "LQD",
       "status": "ok",
-      "rows": 4267,
+      "rows": 4268,
       "first": "2010-01-04",
-      "last": "2026-12-18"
+      "last": "2026-12-21"
     },
     "TLT": {
       "ticker": "TLT",
       "status": "ok",
-      "rows": 4267,
+      "rows": 4268,
       "first": "2010-01-04",
-      "last": "2026-12-18"
+      "last": "2026-12-21"
     },
     "XLP": {
       "ticker": "XLP",
       "status": "ok",
-      "rows": 4267,
+      "rows": 4268,
       "first": "2010-01-04",
-      "last": "2026-12-18"
+      "last": "2026-12-21"
     },
     "XLY": {
       "ticker": "XLY",
       "status": "ok",
-      "rows": 4267,
+      "rows": 4268,
       "first": "2010-01-04",
-      "last": "2026-12-18"
+      "last": "2026-12-21"
     },
     "KRE": {
       "ticker": "KRE",
       "status": "ok",
-      "rows": 4267,
+      "rows": 4268,
       "first": "2010-01-04",
-      "last": "2026-12-18"
+      "last": "2026-12-21"
     },
     "IWM": {
       "ticker": "IWM",
       "status": "ok",
-      "rows": 4267,
+      "rows": 4268,
       "first": "2010-01-04",
-      "last": "2026-12-18"
+      "last": "2026-12-21"
     },
     "DXY": {
       "ticker": "DX-Y.NYB",
       "status": "ok",
-      "rows": 4268,
+      "rows": 4269,
       "first": "2010-01-04",
-      "last": "2026-12-18"
+      "last": "2026-12-21"
     },
     "TNX": {
       "ticker": "^TNX",
       "status": "ok",
-      "rows": 4265,
+      "rows": 4266,
       "first": "2010-01-04",
-      "last": "2026-12-18"
+      "last": "2026-12-21"
     }
   },
   "fred": {
     "BAMLH0A0HYM2": {
       "status": "ok",
       "via": "api",
-      "rows": 786,
-      "last": "2026-12-17"
+      "rows": 784,
+      "last": "2026-12-18"
     },
     "BAMLC0A0CM": {
       "status": "ok",
       "via": "api",
-      "rows": 785,
-      "last": "2026-12-17"
+      "rows": 783,
+      "last": "2026-12-18"
     },
     "BAA10Y": {
       "status": "ok",
       "via": "api",
-      "rows": 4237,
-      "last": "2026-12-17"
+      "rows": 4238,
+      "last": "2026-12-18"
     },
     "AAA10Y": {
       "status": "ok",
       "via": "api",
-      "rows": 4237,
-      "last": "2026-12-17"
+      "rows": 4238,
+      "last": "2026-12-18"
     },
     "DGS10": {
-      "status": "ok",
-      "via": "api",
-      "rows": 4242,
-      "last": "2026-12-17"
-    },
-    "DGS2": {
-      "status": "ok",
-      "via": "api",
-      "rows": 4242,
-      "last": "2026-12-17"
-    },
-    "T10Y2Y": {
       "status": "ok",
       "via": "api",
       "rows": 4243,
       "last": "2026-12-18"
     },
+    "DGS2": {
+      "status": "ok",
+      "via": "api",
+      "rows": 4243,
+      "last": "2026-12-18"
+    },
+    "T10Y2Y": {
+      "status": "ok",
+      "via": "api",
+      "rows": 4244,
+      "last": "2026-12-21"
+    },
     "DGS3MO": {
       "status": "ok",
       "via": "api",
-      "rows": 4242,
-      "last": "2026-12-17"
+      "rows": 4243,
+      "last": "2026-12-18"
     }
   },
   "fear_greed": {
     "status": "ok",
-    "rows": 3993,
-    "last": "2026-12-18"
+    "rows": 3994,
+    "last": "2026-12-21"
   },
   "long": {
     "SPX": {
       "ticker": "^GSPC",
       "status": "ok",
-      "rows": 24860,
+      "rows": 24861,
       "first": "1927-12-30"
     },
     "SPXTR": {
       "ticker": "^SP500TR",
       "status": "ok",
-      "rows": 9815,
+      "rows": 9816,
       "first": "1988-01-04"
     },
     "VIX": {
       "ticker": "^VIX",
       "status": "ok",
-      "rows": 9313,
+      "rows": 9314,
       "first": "1990-01-02"
     },
     "DJI": {
       "ticker": "^DJI",
       "status": "ok",
-      "rows": 8804,
+      "rows": 8805,
       "first": "1992-01-02"
     },
     "NDX": {
       "ticker": "^NDX",
       "status": "ok",
-      "rows": 10385,
+      "rows": 10386,
       "first": "1985-10-01"
     },
     "IXIC": {
       "ticker": "^IXIC",
       "status": "ok",
-      "rows": 14086,
+      "rows": 14087,
       "first": "1971-02-05"
     },
     "QQQ": {
       "ticker": "QQQ",
       "status": "ok",
-      "rows": 6989,
+      "rows": 6990,
       "first": "1999-03-10"
     },
     "VXN": {
       "ticker": "^VXN",
       "status": "ok",
-      "rows": 6516,
+      "rows": 6517,
       "first": "2001-01-23"
     },
     "GOLD_F": {
       "ticker": "GC=F",
       "status": "ok",
-      "rows": 6602,
+      "rows": 6603,
       "first": "2000-08-30"
     },
     "COPPER_F": {
       "ticker": "HG=F",
       "status": "ok",
-      "rows": 6606,
+      "rows": 6607,
       "first": "2000-08-30"
     },
     "N225": {
       "ticker": "^N225",
       "status": "ok",
-      "rows": 15230,
+      "rows": 15232,
       "first": "1965-01-05"
     },
     "GDAXI": {
       "ticker": "^GDAXI",
       "status": "ok",
-      "rows": 9857,
+      "rows": 9858,
       "first": "1987-12-30"
     },
     "FTSE": {
       "ticker": "^FTSE",
       "status": "ok",
-      "rows": 10855,
+      "rows": 10856,
       "first": "1984-01-03"
     },
     "HSI": {
       "ticker": "^HSI",
       "status": "ok",
-      "rows": 9865,
+      "rows": 9867,
       "first": "1986-12-31"
     },
     "KS11": {
       "ticker": "^KS11",
       "status": "ok",
-      "rows": 7390,
+      "rows": 7392,
       "first": "1996-12-11"
     },
     "UNRATE": {
@@ -325,31 +325,31 @@
     "BAA10Y": {
       "status": "ok",
       "via": "api",
-      "rows": 10240,
+      "rows": 10241,
       "first": "1986-01-02"
     },
     "AAA10Y": {
       "status": "ok",
       "via": "api",
-      "rows": 10987,
+      "rows": 10988,
       "first": "1983-01-03"
     },
     "T10Y2Y": {
       "status": "ok",
       "via": "api",
-      "rows": 12634,
+      "rows": 12635,
       "first": "1976-06-01"
     },
     "T10Y3M": {
       "status": "ok",
       "via": "api",
-      "rows": 11243,
+      "rows": 11244,
       "first": "1982-01-04"
     },
     "DGS3MO": {
       "status": "ok",
       "via": "api",
-      "rows": 11323,
+      "rows": 11324,
       "first": "1981-09-01"
     },
     "TB3MS": {
@@ -415,7 +415,7 @@
     "DEXKOUS": {
       "status": "ok",
       "via": "api",
-      "rows": 11414,
+      "rows": 11419,
       "first": "1981-04-13"
     }
   }
