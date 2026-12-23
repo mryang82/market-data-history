@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-23T03:22:50+00:00",
+  "updated_utc": "2026-12-23T10:52:09+00:00",
   "start": "2010-01-01",
   "yahoo": {
     "SPX": {
@@ -35,42 +35,42 @@
       "status": "ok",
       "rows": 4272,
       "first": "2010-01-04",
-      "last": "2026-12-22"
+      "last": "2026-12-23"
     },
     "VIX3M": {
       "ticker": "^VIX3M",
       "status": "ok",
-      "rows": 4269,
+      "rows": 4268,
       "first": "2010-01-04",
-      "last": "2026-12-22"
+      "last": "2026-12-21"
     },
     "VIX9D": {
       "ticker": "^VIX9D",
       "status": "ok",
-      "rows": 4017,
-      "first": "2011-01-03",
-      "last": "2026-12-22"
+      "rows": 4015,
+      "first": "2011-01-04",
+      "last": "2026-12-21"
     },
     "VVIX": {
       "ticker": "^VVIX",
       "status": "ok",
-      "rows": 4260,
+      "rows": 4259,
       "first": "2010-01-04",
-      "last": "2026-12-22"
+      "last": "2026-12-21"
     },
     "VXN": {
       "ticker": "^VXN",
       "status": "ok",
-      "rows": 4269,
+      "rows": 4268,
       "first": "2010-01-04",
-      "last": "2026-12-22"
+      "last": "2026-12-21"
     },
     "SKEW": {
       "ticker": "^SKEW",
       "status": "ok",
-      "rows": 4207,
+      "rows": 4206,
       "first": "2010-01-04",
-      "last": "2026-12-22"
+      "last": "2026-12-21"
     },
     "QQQ": {
       "ticker": "QQQ",
@@ -154,14 +154,14 @@
       "status": "ok",
       "rows": 4270,
       "first": "2010-01-04",
-      "last": "2026-12-22"
+      "last": "2026-12-23"
     },
     "TNX": {
       "ticker": "^TNX",
       "status": "ok",
-      "rows": 4267,
+      "rows": 4266,
       "first": "2010-01-04",
-      "last": "2026-12-22"
+      "last": "2026-12-21"
     }
   },
   "fred": {
@@ -265,19 +265,19 @@
     "VXN": {
       "ticker": "^VXN",
       "status": "ok",
-      "rows": 6518,
+      "rows": 6517,
       "first": "2001-01-23"
     },
     "GOLD_F": {
       "ticker": "GC=F",
       "status": "ok",
-      "rows": 6604,
+      "rows": 6605,
       "first": "2000-08-30"
     },
     "COPPER_F": {
       "ticker": "HG=F",
       "status": "ok",
-      "rows": 6608,
+      "rows": 6609,
       "first": "2000-08-30"
     },
     "N225": {
@@ -309,6 +309,12 @@
       "status": "ok",
       "rows": 7392,
       "first": "1996-12-11"
+    },
+    "RUT": {
+      "ticker": "^RUT",
+      "status": "ok",
+      "rows": 9896,
+      "first": "1987-09-10"
     },
     "UNRATE": {
       "status": "ok",
@@ -417,6 +423,49 @@
       "via": "api",
       "rows": 11419,
       "first": "1981-04-13"
+    }
+  },
+  "long_etf": {
+    "XLP": {
+      "ticker": "XLP",
+      "status": "ok",
+      "rows": 7043,
+      "first": "1998-12-22",
+      "last": "2026-12-22"
+    },
+    "XLY": {
+      "ticker": "XLY",
+      "status": "ok",
+      "rows": 7043,
+      "first": "1998-12-22",
+      "last": "2026-12-22"
+    },
+    "RSP": {
+      "ticker": "RSP",
+      "status": "ok",
+      "rows": 5950,
+      "first": "2003-05-01",
+      "last": "2026-12-22"
+    }
+  },
+  "cboe_putcall": {
+    "total": {
+      "status": "ok",
+      "rows": 3253,
+      "first": "2006-11-01",
+      "last": "2019-10-04"
+    },
+    "equity": {
+      "status": "ok",
+      "rows": 3253,
+      "first": "2006-11-01",
+      "last": "2019-10-04"
+    },
+    "index": {
+      "status": "ok",
+      "rows": 3253,
+      "first": "2006-11-01",
+      "last": "2019-10-04"
     }
   }
 }
