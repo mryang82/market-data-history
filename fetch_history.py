@@ -263,8 +263,8 @@ def main():
             r = with_timeout(60, requests.get, url, headers=UA, timeout=(10, 30))
             r.raise_for_status()
             d = parse_cboe_pc(r.text)
-            for c in d.columns:
-                pc[f"{k}_{c}"] = d[c]
+            for col in d.columns:
+                pc[f"{k}_{col}"] = d[col]
             manifest["cboe_putcall"][k] = {"status": "ok", "rows": int(len(d)),
                                            "first": str(d.index[0].date()), "last": str(d.index[-1].date())}
             print(f"✓ CBOE {k} put/call {len(d)} rows {d.index[0].date()} → {d.index[-1].date()}")
