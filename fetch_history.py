@@ -47,7 +47,14 @@ LONG_YAHOO = {"SPX": "^GSPC", "SPXTR": "^SP500TR", "VIX": "^VIX", "DJI": "^DJI",
               # 원자재 선물 연속물 (2026-12-19 추가, 2000~ 전후): 금·구리 (FRED에 일별 금·구리 가격이 없음)
               "GOLD_F": "GC=F", "COPPER_F": "HG=F",
               # 해외 가격지수(교차 검증, 2026-12-19)
-              "N225": "^N225", "GDAXI": "^GDAXI", "FTSE": "^FTSE", "HSI": "^HSI", "KS11": "^KS11"}
+              "N225": "^N225", "GDAXI": "^GDAXI", "FTSE": "^FTSE", "HSI": "^HSI", "KS11": "^KS11",
+              # 소형주 지수 전체 기간 (2026-12-23 추가). 2010~ 값은 yahoo_close.csv에도 있음
+              "RUT": "^RUT"}
+# ETF 전체 기간 종가·수정종가 (2026-12-23 추가): 업종 상대강도·시장 폭 대용. long_yahoo.csv와 섞이지 않게 따로 저장
+LONG_ETF = {"XLP": "XLP", "XLY": "XLY", "RSP": "RSP"}
+# CBOE 풋콜 비율 공개 파일 (2026-12-23 추가). 과거 보관 파일이라 최근 값이 없을 수 있음 → manifest의 first/last로 확인
+CBOE_PC = {k: f"https://cdn.cboe.com/resources/options/volume_and_call_put_ratios/{k}pc.csv"
+           for k in ("total", "equity", "index")}
 LONG_FRED = ["UNRATE", "ICSA", "BAA10Y", "AAA10Y", "T10Y2Y", "T10Y3M", "DGS3MO", "TB3MS",
              "NFCI", "INDPRO", "USREC", "PAYEMS", "CPIAUCSL",
              # 원자재·환율 (2026-12-19 추가): WTI(1986~)·브렌트(1987~)·천연가스(1997~) 일별, 구리 월별(1990~), 원/달러 일별(1981~)
@@ -119,6 +126,23 @@ def fetch_fred(series, start=None):
             print(f"  ! fredgraph {series} try{i+1}: {e}")
             time.sleep(5 * (i + 1))
     return None, "fail"
+
+
+def parse_cboe_pc(text):
+    """머리말 줄 수가 파일마다 달라 'date'와 'call'이 함께 있는 줄을 열 이름으로 본다. 날짜별 call·put·ratio."""
+    lines = text.splitlines()
+    h = next(i for i, l in enumerate(lines) if "date" in l.lower() and "call" in l.lower() and "," in l)
+    df = pd.read_csv(io.StringIO("\n".join(lines[h:])))
+    df.columns = [str(c).strip().lower() for c in df.columns]
+    pick = lambda f: next(c for c in df.columns if f(c))
+    out = pd.DataFrame({"call": pd.to_numeric(df[pick(lambda c: c.startswith("call"))], errors="coerce"),
+                        "put": pd.to_numeric(df[pick(lambda c: c.startswith("put"))], errors="coerce"),
+                        "ratio": pd.to_numeric(df[pick(lambda c: "ratio" in c)], errors="coerce")})
+    out.index = pd.to_datetime(df[pick(lambda c: "date" in c)], errors="coerce")
+    out = out[out.index.notna()].dropna(how="all").sort_index()
+    if out.empty:
+        raise ValueError("행 없음")
+    return out[~out.index.duplicated(keep="last")]
 
 
 def main():
@@ -212,6 +236,45 @@ def main():
     except Exception as e:
         manifest["long"]["error"] = str(e)
         print(f"✗ long history: {e}")
+
+    # ── ETF 전체 기간·풋콜 (실패해도 위 데이터에는 영향 없음) ──
+    manifest["long_etf"], manifest["cboe_putcall"] = {}, {}
+    try:
+        ec = {}
+        for name, tk in LONG_ETF.items():
+            df = fetch_yahoo(tk, start=LONG_START)
+            if df is None:
+                manifest["long_etf"][name] = {"ticker": tk, "status": "fail"}
+                continue
+            ec[f"{name}_close"], ec[f"{name}_adj"] = df["Close"], df["Adj Close"]
+            manifest["long_etf"][name] = {"ticker": tk, "status": "ok", "rows": int(len(df)),
+                                          "first": str(df.index[0].date()), "last": str(df.index[-1].date())}
+            print(f"✓ long ETF {name} {len(df)} rows from {df.index[0].date()}")
+        if len(ec) == 2 * len(LONG_ETF):
+            E = pd.DataFrame(ec).sort_index()
+            E.index.name = "date"
+            E.round(4).to_csv(f"{OUT}/long_etf.csv")
+    except Exception as e:
+        manifest["long_etf"]["error"] = str(e)
+        print(f"✗ long ETF: {e}")
+    pc = {}
+    for k, url in CBOE_PC.items():
+        try:
+            r = with_timeout(60, requests.get, url, headers=UA, timeout=(10, 30))
+            r.raise_for_status()
+            d = parse_cboe_pc(r.text)
+            for c in d.columns:
+                pc[f"{k}_{c}"] = d[c]
+            manifest["cboe_putcall"][k] = {"status": "ok", "rows": int(len(d)),
+                                           "first": str(d.index[0].date()), "last": str(d.index[-1].date())}
+            print(f"✓ CBOE {k} put/call {len(d)} rows {d.index[0].date()} → {d.index[-1].date()}")
+        except Exception as e:
+            manifest["cboe_putcall"][k] = {"status": "fail", "error": str(e)[:200]}
+            print(f"✗ CBOE {k} put/call: {e}")
+    if len(pc) == 3 * len(CBOE_PC):
+        P = pd.DataFrame(pc).sort_index()
+        P.index.name = "date"
+        P.to_csv(f"{OUT}/cboe_putcall.csv")
 
     with open(f"{OUT}/manifest.json", "w") as fh:
         json.dump(manifest, fh, indent=2, ensure_ascii=False)
