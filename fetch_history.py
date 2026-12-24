@@ -128,6 +128,35 @@ def fetch_fred(series, start=None):
     return None, "fail"
 
 
+def keep_existing(new, path, kept):
+    """새로 받은 값이 빈칸이면 저장돼 있던 값을 유지한다 (야후가 직전 거래일을 빈칸으로 주는 경우, 2026-12-24).
+
+    새 값이 있으면 항상 새 값을 쓴다. 저장된 뒤 배당·분할로 과거 값이 조정됐으면 같은 비율로 맞춰 채운다.
+    채운 칸은 kept에 {열: [날짜, ...]}로 남긴다.
+    """
+    if not os.path.exists(path):
+        return new
+    old = pd.read_csv(path, index_col=0, parse_dates=True)
+    old = old[~old.index.duplicated(keep="last")]
+    cols = [x for x in old.columns if x in new.columns]
+    out = new.reindex(new.index.union(old.index[old[cols].notna().any(axis=1)]))
+    for col in cols:
+        prev = old[col].dropna()
+        days = prev.index[out[col].reindex(prev.index).isna()]
+        if len(days) == 0:
+            continue
+        both = pd.concat([prev, new[col]], axis=1, keys=["old", "new"]).dropna()
+        ratio = both["new"] / both["old"]
+        for day in days:
+            near = ratio[ratio.index < day].tail(5)
+            k = near.median() if len(near) else 1.0  # 중앙값: 장중 값이 하루 섞여도 비율이 흔들리지 않음
+            out.loc[day, col] = prev[day] * (k if abs(k - 1) > 1e-4 else 1.0)
+        kept[col] = [str(d.date()) for d in days]
+        print(f"  = {os.path.basename(path)} {col}: 새 값이 빈칸이라 기존 값 유지 {len(days)}칸 (~{days[-1].date()})")
+    out.index.name = "date"
+    return out
+
+
 def parse_cboe_pc(text):
     """머리말 줄 수가 파일마다 달라 'date'와 'call'이 함께 있는 줄을 열 이름으로 본다. 날짜별 call·put·ratio."""
     lines = text.splitlines()
@@ -167,10 +196,11 @@ def main():
 
     c = pd.DataFrame(close).sort_index()
     c.index.name = "date"
-    c.round(4).to_csv(f"{OUT}/yahoo_close.csv")
+    manifest["kept"] = {k: {} for k in ("yahoo_close", "yahoo_adjclose", "long_yahoo", "long_etf")}
+    keep_existing(c, f"{OUT}/yahoo_close.csv", manifest["kept"]["yahoo_close"]).round(4).to_csv(f"{OUT}/yahoo_close.csv")
     a = pd.DataFrame(adj).sort_index()
     a.index.name = "date"
-    a.round(4).to_csv(f"{OUT}/yahoo_adjclose.csv")
+    keep_existing(a, f"{OUT}/yahoo_adjclose.csv", manifest["kept"]["yahoo_adjclose"]).round(4).to_csv(f"{OUT}/yahoo_adjclose.csv")
 
     fr = []
     for s in FRED:
@@ -217,6 +247,7 @@ def main():
         if lc:
             L = pd.DataFrame(lc).sort_index()
             L.index.name = "date"
+            L = keep_existing(L, f"{OUT}/long_yahoo.csv", manifest["kept"]["long_yahoo"])
             L.round(4).to_csv(f"{OUT}/long_yahoo.csv")
         lf = []
         for s in LONG_FRED:
@@ -253,6 +284,7 @@ def main():
         if len(ec) == 2 * len(LONG_ETF):
             E = pd.DataFrame(ec).sort_index()
             E.index.name = "date"
+            E = keep_existing(E, f"{OUT}/long_etf.csv", manifest["kept"]["long_etf"])
             E.round(4).to_csv(f"{OUT}/long_etf.csv")
     except Exception as e:
         manifest["long_etf"]["error"] = str(e)
